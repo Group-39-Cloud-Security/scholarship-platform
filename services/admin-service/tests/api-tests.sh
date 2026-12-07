@@ -246,8 +246,9 @@ expect T-ADM-24 "29 February 2028 (a leap year) accepted" 201 '"deadline":"2028-
 
 # ---------- routes that are not listed ----------
 if [ $GATEWAY = yes ]; then
-  call GET $S "$ADMIN"
-  expect T-ADM-19 "GET /api/admin/scholarships is not a route yet: stopped by API Gateway" 404 '"message":"Not Found"'
+  # There is no delete (§6: a scholarship is closed, never deleted), so API Gateway has no such route.
+  call DELETE $S/5eed1000-0000-4000-8000-000000000003 "$ADMIN"
+  expect T-ADM-19 "DELETE a scholarship is not a route: stopped by API Gateway" 404 '"message":"Not Found"'
 else skip T-ADM-19 "route not listed in API Gateway" "only through API Gateway"; fi
 
 # ---------- PUT /api/admin/scholarships/{id} and PATCH .../status (step 4) ----------
